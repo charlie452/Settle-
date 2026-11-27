@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101d38" />
+    <title>Settle — guided demo</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap nav">
+        <div class="brand-lockup">
+          <div class="logo-mark">S</div>
+          <div>
+            <div class="brand">Settle<span class="dot">.</span></div>
+            <div class="brand-sub">guided demo</div>
+          </div>
+        </div>
+        <div class="nav-right">
+          <span id="mail-state" class="mode-chip">Mock inbox</span>
+          <button id="help-btn" class="btn-text" type="button">? Need help</button>
+          <button id="reset-btn" class="btn-text" type="button">Start over</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div id="error" class="notice error hidden" role="alert"></div>
+
+      <section class="intro">
+        <div class="intro-copy">
+          <div class="eyebrow">60-SECOND GUIDED DEMO</div>
+          <h1>Let Settle chase unpaid invoices for you.</h1>
+          <p class="lede">
+            Press one button. Check what it wants to send. Approve. That’s it.
+          </p>
+        </div>
+        <div class="safety-note">
+          <span class="lock">🔒</span>
+          <div>
+            <strong>You are the send button.</strong>
+            <p>Nothing goes out until you approve it.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="progress" aria-label="Demo progress">
+        <div class="progress-step is-active" data-step="1">
+          <span class="progress-num">1</span><b>Start</b>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-step" data-step="2">
+          <span class="progress-num">2</span><b>Approve</b>
+        </div>
+        <div class="progress-line"></div>
+        <div class="progress-step" data-step="3">
+          <span class="progress-num">3</span><b>Proof</b>
+        </div>
+      </div>
+
+      <div id="next-hint" class="next-hint" aria-live="polite">
+        <span class="arrow">→</span> Next: press the big blue button.
+      </div>
+
+      <div class="panels">
+        <!-- STEP 1 -->
+        <section class="card panel is-active" id="panel-1">
+          <div class="coach">
+            <span class="coach-num">1</span>
+            <div>
+              <b>Just press the button</b>
+              <p>You don’t need to type anything. We’ll use 4 sample clients.</p>
+            </div>
+          </div>
+
+          <label class="field-label" for="goal">
+            What should Settle do? <em>already filled in for you</em>
+          </label>
+          <input id="goal" type="text" value="get me paid" maxlength="500" />
+
+          <div class="chips">
+            <span class="chip-label">Or try:</span>
+            <button class="chip" type="button" data-goal="chase overdue invoices nicely">chase overdue invoices nicely</button>
+            <button class="chip" type="button" data-goal="who still owes me money?">who still owes me money?</button>
+          </div>
+
+          <button id="plan-btn" class="btn primary btn-huge pulse" type="button">
+            Show me the plan <span aria-hidden="true">→</span>
+          </button>
+
+          <p class="next-copy">
+            Next you’ll see one card per client with the reason. You can untick any you don’t like.
+          </p>
+
+          <label class="checkline">
+            <input id="fresh" type="checkbox" />
+            <span>Start with a clean copy of the sample data</span>
+          </label>
+
+          <details class="advanced" id="gmail-panel">
+            <summary>Real Gmail &amp; invoice dates</summary>
+            <div class="gmail-panel-body">
+              <p class="soft-note" id="gmail-panel-note">
+                This deployment uses a mock inbox. Real Gmail controls appear when Gmail is connected.
+              </p>
+              <div id="gmail-controls" class="hidden">
+                <label class="field">
+                  <span>How Settle uses Gmail</span>
+                  <select id="gmail-mode-select">
+                    <option value="drafts">Drafts — Settle prepares drafts, you press Send</option>
+                    <option value="read-only">Read only — never create a draft</option>
+                  </select>
+                </label>
+                <button id="import-gmail-btn" class="btn secondary" type="button">
+                  Read my Gmail &amp; add invoice dates
+                </button>
+                <p id="import-status" class="soft-note" role="status"></p>
+                <div class="invoice-table-wrap" id="invoice-table-wrap" hidden>
+                  <table class="invoice-table">
+                    <thead>
+                      <tr><th>Invoice</th><th>From / client</th><th>Invoice date</th><th>Status</th></tr>
+                    </thead>
+                    <tbody id="invoice-rows"></tbody>
+                  </table>
+                </div>
+                <button id="refresh-sheet-btn" class="btn-text" type="button">Refresh invoice dates</button>
+              </div>
+            </div>
+          </details>
+
+          <details class="advanced">
+            <summary>Advanced: use my own Google Sheet</summary>
+            <div id="google-mode">
+              <p class="soft-note">
+                Only do this if you already have a Sheet with Clients, Invoices and Payments tabs.
+                Paste the share link below.
+              </p>
+              <label class="field">
+                <span>Google Sheet <em>required</em></span>
+                <input id="sheet-id" type="text" placeholder="https://docs.google.com/spreadsheets/d/…/edit" />
+              </label>
+              <div class="field-grid">
+                <label class="field">
+                  <span>Audit Google Doc <em>optional</em></span>
+                  <input id="doc-id" type="text" placeholder="Google Doc share link" />
+                </label>
+                <label class="field">
+                  <span>Drive folder <em>optional</em></span>
+                  <input id="folder-id" type="text" placeholder="Folder with invoice PDFs" />
+                </label>
+              </div>
+              <input id="goal-google" type="hidden" value="get me paid" />
+              <button id="plan-google-btn" class="btn secondary" type="button">
+                Plan with my Sheet <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </details>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="card panel" id="panel-2">
+          <div class="coach">
+            <span class="coach-num">2</span>
+            <div>
+              <b>Your turn: tick what you agree with</b>
+              <p>Everything is already ticked. Untick anyone you don’t want contacted.</p>
+            </div>
+          </div>
+
+          <div class="panel-head">
+            <div>
+              <span class="section-kicker">Step 2</span>
+              <h2 id="summary">Plan a run to see what Settle suggests.</h2>
+            </div>
+            <span id="run-status" class="status-chip">No run yet</span>
+          </div>
+
+          <div class="plan-toolbar">
+            <span id="selection-count">0 selected</span>
+            <div>
+              <button id="select-all" class="btn-text" type="button">Tick all</button>
+              <button id="clear-all" class="btn-text" type="button">Clear all</button>
+            </div>
+          </div>
+
+          <div id="plan" class="action-list">
+            <p class="empty">Proposed actions will appear here.</p>
+          </div>
+
+          <div class="action-bar">
+            <div>
+              <strong id="approval-title">Nothing sent yet</strong>
+              <small id="approval-hint">Tick the clients you want Settle to contact.</small>
+            </div>
+            <div class="action-buttons">
+              <button id="cancel-btn" class="btn ghost" type="button" disabled>Stop</button>
+              <button id="approve-btn" class="btn primary btn-huge" type="button" disabled>
+                Approve &amp; execute <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="card panel" id="panel-3">
+          <div class="coach done">
+            <span class="coach-num">✓</span>
+            <div>
+              <b>All done — here’s the proof</b>
+              <p id="mail-note">Nothing real was sent. This demo uses a mock mailbox.</p>
+            </div>
+          </div>
+
+          <div class="panel-head">
+            <div>
+              <span class="section-kicker">Step 3</span>
+              <h2>What Settle did</h2>
+              <p id="summary-done">Your results will appear here.</p>
+            </div>
+          </div>
+
+          <div class="result-banner">
+            <span id="result-count">0</span>
+            <span id="result-label">updates completed</span>
+          </div>
+          <div id="doc-report" class="notice doc hidden" role="status"></div>
+          <div id="results" class="stack">
+            <p class="empty">Execution results will appear here.</p>
+          </div>
+
+          <details class="proof">
+            <summary>See the full proof <span id="chain" class="chip">no proof yet</span></summary>
+            <div id="audit" class="timeline">
+              <p class="empty">Proof steps will appear here.</p>
+            </div>
+          </details>
+
+          <div class="metrics" id="metrics" aria-label="Demo numbers"></div>
+
+          <div class="benchmark">
+            <div class="benchmark-head">
+              <div>
+                <h3>Want the judges’ proof?</h3>
+                <p>Run the built-in safety and speed check.</p>
+              </div>
+              <button id="eval-btn" class="btn secondary" type="button">Run safety check</button>
+            </div>
+            <div id="evaluation" class="evaluation">
+              <p class="empty">No check yet. Press “Run safety check” to see the report.</p>
+            </div>
+          </div>
+
+          <button id="again-btn" class="btn ghost again" type="button">Run another demo</button>
+        </section>
+      </div>
+
+      <aside id="assistant-panel" class="assistant-panel" hidden aria-label="Settle guide">
+        <div class="assistant-head">
+          <div>
+            <span class="assistant-avatar">S</span>
+            <span><b>Ask Settle</b><small>plain-English guide</small></span>
+          </div>
+          <button id="assistant-close" class="modal-close" type="button" aria-label="Close assistant">×</button>
+        </div>
+        <div id="assistant-messages" class="assistant-messages" aria-live="polite"></div>
+        <div id="assistant-suggestions" class="assistant-suggestions"></div>
+        <form id="assistant-form" class="assistant-form">
+          <input id="assistant-input" type="text" placeholder="Ask me anything about this demo…" maxlength="600" autocomplete="off" />
+          <button class="btn primary" type="submit">Ask</button>
+        </form>
+      </aside>
+
+      <button id="assistant-fab" class="assistant-fab" type="button">
+        <span aria-hidden="true">💬</span> Ask Settle
+      </button>
+
+      <div id="help-modal" class="modal" hidden>
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="help-title">
+          <button id="close-help" class="modal-close" type="button" aria-label="Close help">×</button>
+          <span class="section-kicker">START HERE</span>
+          <h2 id="help-title">How to use Settle</h2>
+          <ol class="help-steps">
+            <li><b>Press “Show me the plan”.</b><span>Nothing sends yet. We just prepare suggestions.</span></li>
+            <li><b>Tick the clients you agree with.</b><span>Untick anyone you don’t want contacted.</span></li>
+            <li><b>Press Approve.</b><span>Then read the proof to see exactly what happened.</span></li>
+          </ol>
+          <p id="help-mail-note" class="help-note">This demo uses a mock mailbox. No real emails are sent.</p>
+          <button id="help-got-it" class="btn primary" type="button">Got it, let’s start</button>
+        </div>
+      </div>
+    </main>
+
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
